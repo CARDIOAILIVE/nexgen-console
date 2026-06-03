@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NexGen Console — Corverxis Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   NexGen Console — Design System
+   Aesthetic: Deep obsidian workbench · Electric cyan signals
+   Typography: Syne (display) + JetBrains Mono (code/labels) + Inter (body)
+   ═══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+:root{
+  --void:#06080C;
+  --obsidian:#080B10;
+  --surface:#0C1018;
+  --glass:#111720;
+  --panel:#141C26;
+  --lift:#1A2334;
+  --ridge:rgba(255,255,255,.06);
+  --ridge-hi:rgba(255,255,255,.11);
+  --text:#E8F0F8;
+  --dim:rgba(232,240,248,.55);
+  --ghost:rgba(232,240,248,.28);
+  --muted:#3D5570;
+  --cyan:#00D4FF;
+  --cyan2:#0099CC;
+  --cdim:rgba(0,212,255,.1);
+  --cglow:rgba(0,212,255,.25);
+  --teal:#00E5CC;
+  --green:#00F080;
+  --gdim:rgba(0,240,128,.09);
+  --amber:#FFB830;
+  --adim:rgba(255,184,48,.09);
+  --coral:#FF5252;
+  --violet:#A78BFA;
+  --vdim:rgba(167,139,250,.1);
+  --font-head:'Syne',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --font-body:'Inter',sans-serif;
+  --r:10px;
+  --r-sm:6px;
+  --r-lg:14px;
+}
+
+body{
+  background:var(--void);
+  color:var(--text);
+  font-family:var(--font-body);
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+/* scanline overlay */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,212,255,.012) 2px,rgba(0,212,255,.012) 3px);
+  pointer-events:none;z-index:9999;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  height:48px;min-height:48px;
+  background:rgba(8,11,16,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--ridge);
+  display:flex;align-items:center;
+  padding:0 0 0 16px;
+  gap:0;z-index:100;
+  flex-shrink:0;
+}
+.topbar-brand{
+  display:flex;align-items:center;gap:10px;
+  padding-right:20px;
+  border-right:1px solid var(--ridge);
+  margin-right:4px;
+  text-decoration:none;
+  flex-shrink:0;
+}
+.brand-gem{
+  width:24px;height:24px;
+  background:linear-gradient(135deg,var(--cyan),var(--teal));
+  border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+}
+.brand-name{
+  font-family:var(--font-head);
+  font-size:14px;font-weight:800;
+  letter-spacing:-.5px;color:var(--text);
+}
+.brand-name span{color:var(--cyan)}
+.topbar-tabs{
+  display:flex;align-items:stretch;gap:0;
+  height:100%;flex:1;overflow-x:auto;
+}
+.topbar-tabs::-webkit-scrollbar{display:none}
+.ttab{
+  display:flex;align-items:center;gap:8px;
+  padding:0 16px;height:100%;
+  font-size:12px;font-weight:500;color:var(--ghost);
+  cursor:pointer;transition:all .15s;
+  border-right:1px solid var(--ridge);
+  white-space:nowrap;position:relative;
+  font-family:var(--font-body);
+  background:none;border-top:none;border-left:none;border-bottom:none;
+  min-width:0;
+}
+.ttab:hover{color:var(--dim);background:rgba(255,255,255,.02)}
+.ttab.active{color:var(--text);background:rgba(0,212,255,.06)}
+.ttab.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--teal));
+}
+.ttab-dot{
+  width:6px;height:6px;border-radius:50%;flex-shrink:0;
+  background:var(--muted);transition:background .15s;
+}
+.ttab.active .ttab-dot{background:var(--cyan)}
+.ttab-close{
+  width:16px;height:16px;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--muted);
+  transition:all .15s;flex-shrink:0;
+  background:none;border:none;cursor:pointer;padding:0;
+}
+.ttab-close:hover{background:rgba(255,82,82,.2);color:var(--coral)}
+.ttab-new{
+  padding:0 14px;height:100%;
+  display:flex;align-items:center;
+  font-size:18px;color:var(--muted);cursor:pointer;
+  transition:all .15s;border:none;background:none;
+  flex-shrink:0;
+}
+.ttab-new:hover{color:var(--cyan)}
+.topbar-right{
+  display:flex;align-items:center;gap:6px;
+  padding:0 14px;border-left:1px solid var(--ridge);
+  flex-shrink:0;
+}
+.tb-btn{
+  padding:5px 12px;border-radius:var(--r-sm);
+  font-family:var(--font-mono);font-size:9.5px;
+  font-weight:500;letter-spacing:.5px;
+  cursor:pointer;transition:all .18s;
+  border:1px solid var(--ridge);
+  background:transparent;color:var(--dim);
+  display:flex;align-items:center;gap:5px;
+}
+.tb-btn:hover{border-color:var(--ridge-hi);color:var(--text)}
+.tb-btn.primary{
+  background:var(--cyan);color:var(--void);
+  border-color:transparent;font-weight:700;
+}
+.tb-btn.primary:hover{opacity:.88}
+.tb-btn.api-connected{
+  background:var(--gdim);border-color:rgba(0,240,128,.25);color:var(--green);
+}
+.tb-status-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--coral);flex-shrink:0;
+}
+.tb-status-dot.on{background:var(--green);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── MAIN LAYOUT ── */
+.workspace{
+  display:flex;flex:1;min-height:0;
+  overflow:hidden;
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar{
+  width:260px;min-width:260px;
+  background:var(--obsidian);
+  border-right:1px solid var(--ridge);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transition:width .25s cubic-bezier(.4,0,.2,1);
+  flex-shrink:0;
+}
+.sidebar.collapsed{width:48px;min-width:48px}
+.sb-section-head{
+  padding:10px 14px 6px;
+  font-family:var(--font-mono);font-size:8.5px;
+  color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.sb-section-head span{white-space:nowrap;overflow:hidden}
+.sidebar.collapsed .sb-section-head span{display:none}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;cursor:pointer;
+  font-size:12.5px;color:var(--dim);
+  transition:all .15s;border-left:2px solid transparent;
+  white-space:nowrap;overflow:hidden;
+  flex-shrink:0;
+}
+.sb-item:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.sb-item.active{color:var(--cyan);background:var(--cdim);border-left-color:var(--cyan)}
+.sb-item-icon{font-size:14px;flex-shrink:0;width:18px;text-align:center}
+.sb-item-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar.collapsed .sb-item-label{display:none}
+.sidebar.collapsed .sb-section-head{padding:10px 0 6px;justify-content:center}
+.sidebar.collapsed .sb-item{padding:10px 0;justify-content:center;border-left:none}
+.sb-divider{height:1px;background:var(--ridge);margin:6px 0;flex-shrink:0}
+.sb-toggle{
+  margin-top:auto;padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+  cursor:pointer;color:var(--muted);font-size:12px;
+  transition:color .15s;border-top:1px solid var(--ridge);
+  background:none;border-left:none;border-right:none;border-bottom:none;
+  width:100%;text-align:left;flex-shrink:0;
+}
+.sb-toggle:hover{color:var(--dim)}
+.sidebar.collapsed .sb-toggle{justify-content:center}
+.sidebar.collapsed .sb-toggle span{display:none}
+
+/* ── CENTRE — CHAT ── */
+.chat-area{
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;
+  background:var(--void);
+  position:relative;
+}
+/* ambient glow at top */
+.chat-area::before{
+  content:'';
+  position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cglow),transparent);
+  pointer-events:none;
+}
+
+.chat-messages{
+  flex:1;overflow-y:auto;
+  padding:32px 48px;
+  display:flex;flex-direction:column;
+  gap:0;
+  scroll-behavior:smooth;
+}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:var(--ridge-hi);border-radius:2px}
+
+/* empty state */
+.empty-state{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;padding:40px;
+  animation:fadeUp .4s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.empty-gem{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(0,229,204,.08));
+  border:1px solid rgba(0,212,255,.2);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:8px;
+}
+.empty-title{
+  font-family:var(--font-head);font-size:22px;font-weight:700;
+  letter-spacing:-1px;color:var(--text);
+}
+.empty-sub{font-size:13px;color:var(--muted);text-align:center;max-width:380px;line-height:1.75}
+.starter-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin-top:20px;max-width:600px;
+}
+.starter-chip{
+  padding:7px 16px;border-radius:20px;
+  border:1px solid var(--ridge-hi);
+  font-size:12px;color:var(--dim);cursor:pointer;
+  transition:all .18s;background:var(--glass);
+  font-family:var(--font-body);
+}
+.starter-chip:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cdim)}
+
+/* messages */
+.msg-row{
+  display:flex;gap:14px;
+  padding:14px 0;
+  animation:msgIn .25s ease both;
+  border-bottom:1px solid rgba(255,255,255,.03);
+}
+.msg-row:last-child{border-bottom:none}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg-row.user{flex-direction:row-reverse}
+.msg-avatar{
+  width:32px;height:32px;border-radius:8px;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;
+}
+.msg-avatar.user-av{
+  background:linear-gradient(135deg,var(--violet),var(--cyan2));
+  font-family:var(--font-head);font-size:13px;color:white;
+}
+.msg-avatar.ai-av{
+  background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,229,204,.12));
+  border:1px solid rgba(0,212,255,.25);
+}
+.msg-body{flex:1;min-width:0;max-width:760px}
+.msg-row.user .msg-body{max-width:600px}
+.msg-meta{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:6px;
+  font-family:var(--font-mono);font-size:9px;
+  color:var(--muted);letter-spacing:.5px;
+}
+.msg-meta .role{color:var(--cyan)}
+.msg-meta .model-tag{
+  padding:1px 7px;border-radius:3px;
+  background:var(--cdim);border:1px solid rgba(0,212,255,.15);
+  color:var(--cyan);font-size:8.5px;letter-spacing:1px;
+}
+.msg-meta .timing{color:var(--muted)}
+.msg-content{
+  font-size:14px;line-height:1.8;color:var(--text);
+  word-break:break-word;
+}
+.msg-row.user .msg-content{
+  background:var(--glass);
+  border:1px solid var(--ridge);
+  border-radius:var(--r);
+  padding:12px 16px;
+  color:var(--dim);
+}
+/* markdown inside AI messages */
+.msg-content h1,.msg-content h2,.msg-content h3{
+  font-family:var(--font-head);
+  color:var(--text);margin:16px 0 6px;
+  letter-spacing:-.5px;
+}
+.msg-content h1{font-size:20px;font-weight:800}
+.msg-content h2{font-size:17px;font-weight:700}
+.msg-content h3{font-size:14.5px;font-weight:700;color:var(--cyan)}
+.msg-content p{margin-bottom:10px}
+.msg-content ul,.msg-content ol{margin:6px 0 10px 22px}
+.msg-content li{margin-bottom:4px;color:var(--dim)}
+.msg-content strong{color:var(--text);font-weight:600}
+.msg-content em{color:var(--amber)}
+.msg-content code{
+  font-family:var(--font-mono);font-size:12px;
+  background:rgba(0,212,255,.08);
+  padding:1px 7px;border-radius:4px;color:var(--cyan);
+}
+.msg-content pre{
+  background:var(--glass);
+  border:1px solid var(--ridge);
+  border-radius:var(--r);padding:16px;
+  overflow-x:auto;margin:10px 0;
+  position:relative;
+}
+.msg-content pre::-webkit-scrollbar{height:3px}
+.msg-content pre::-webkit-scrollbar-thumb{background:var(--ridge-hi);border-radius:2px}
+.msg-content pre code{
+  background:none;padding:0;
+  font-size:12.5px;line-height:1.65;
+  color:var(--teal);
+}
+.pre-copy{
+  position:absolute;top:8px;right:10px;
+  font-family:var(--font-mono);font-size:8px;
+  padding:2px 8px;border-radius:3px;
+  background:var(--panel);border:1px solid var(--ridge-hi);
+  color:var(--muted);cursor:pointer;
+  transition:all .18s;
+}
+.pre-copy:hover{color:var(--cyan);border-color:var(--cyan)}
+.msg-content blockquote{
+  border-left:3px solid var(--cyan);
+  padding:8px 14px;margin:8px 0;
+  background:var(--cdim);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  font-style:italic;color:var(--dim);
+}
+.msg-content table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+.msg-content th{
+  background:var(--panel);padding:7px 12px;text-align:left;
+  font-family:var(--font-mono);font-size:9.5px;color:var(--cyan);
+  letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--ridge-hi);
+}
+.msg-content td{padding:7px 12px;border-bottom:1px solid var(--ridge);color:var(--dim)}
+.msg-content tr:hover td{background:rgba(255,255,255,.02)}
+.msg-actions{
+  display:flex;gap:6px;margin-top:8px;opacity:0;
+  transition:opacity .2s;
+}
+.msg-row:hover .msg-actions{opacity:1}
+.msg-act-btn{
+  font-family:var(--font-mono);font-size:8.5px;
+  padding:3px 10px;border-radius:4px;
+  background:transparent;border:1px solid var(--ridge);
+  color:var(--muted);cursor:pointer;transition:all .15s;
+}
+.msg-act-btn:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cdim)}
+
+/* thinking indicator */
+.thinking-row{
+  display:flex;gap:14px;padding:14px 0;
+  align-items:center;
+}
+.thinking-dots{display:flex;gap:4px;align-items:center}
+.thinking-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);opacity:.4;
+  animation:think 1.4s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2){animation-delay:.2s}
+.thinking-dot:nth-child(3){animation-delay:.4s}
+@keyframes think{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+.thinking-label{
+  font-family:var(--font-mono);font-size:9.5px;
+  color:var(--muted);letter-spacing:1px;
+}
+
+/* streaming cursor */
+.stream-cursor{
+  display:inline-block;width:2px;height:14px;
+  background:var(--cyan);margin-left:2px;
+  vertical-align:middle;
+  animation:blink .8s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── INPUT AREA ── */
+.input-area{
+  flex-shrink:0;
+  background:var(--obsidian);
+  border-top:1px solid var(--ridge);
+  padding:12px 48px 16px;
+}
+.input-shell{
+  background:var(--glass);
+  border:1px solid var(--ridge-hi);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+  position:relative;
+}
+.input-shell:focus-within{
+  border-color:rgba(0,212,255,.35);
+  box-shadow:0 0 0 3px rgba(0,212,255,.07);
+}
+.input-top{
+  display:flex;align-items:center;
+  padding:6px 10px;
+  border-bottom:1px solid var(--ridge);
+  gap:6px;
+  flex-wrap:wrap;
+}
+.input-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:4px;
+  font-family:var(--font-mono);font-size:9px;
+  border:1px solid;cursor:pointer;transition:all .15s;
+  background:none;font-weight:500;letter-spacing:.5px;
+}
+.input-tag:hover{filter:brightness(1.2)}
+.tag-model{border-color:rgba(0,212,255,.3);color:var(--cyan)}
+.tag-system{border-color:rgba(0,229,204,.3);color:var(--teal)}
+.tag-temp{border-color:rgba(255,184,48,.3);color:var(--amber)}
+.tag-add{border-color:var(--ridge-hi);color:var(--muted)}
+.input-tag-close{
+  font-size:10px;opacity:.6;background:none;border:none;
+  color:inherit;cursor:pointer;padding:0;line-height:1;
+}
+.input-tag-close:hover{opacity:1}
+textarea#chatInput{
+  width:100%;min-height:60px;max-height:220px;
+  background:transparent;border:none;outline:none;
+  padding:12px 14px;resize:none;
+  font-family:var(--font-body);font-size:14px;
+  color:var(--text);line-height:1.6;
+  scrollbar-width:thin;
+}
+textarea#chatInput::-webkit-scrollbar{width:3px}
+textarea#chatInput::-webkit-scrollbar-thumb{background:var(--ridge-hi)}
+textarea#chatInput::placeholder{color:var(--muted)}
+.input-bottom{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 10px;border-top:1px solid var(--ridge);
+}
+.input-info{
+  font-family:var(--font-mono);font-size:9px;
+  color:var(--muted);letter-spacing:.5px;flex:1;
+}
+.input-actions{display:flex;gap:6px;align-items:center}
+.input-btn{
+  padding:5px 10px;border-radius:var(--r-sm);
+  font-family:var(--font-mono);font-size:9px;
+  background:transparent;border:1px solid var(--ridge);
+  color:var(--muted);cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;gap:5px;
+}
+.input-btn:hover{border-color:var(--ridge-hi);color:var(--dim)}
+.send-btn{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--cyan);border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .18s;flex-shrink:0;
+  font-size:14px;
+}
+.send-btn:hover{opacity:.88;transform:scale(1.04)}
+.send-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.input-footer{
+  display:flex;align-items:center;justify-content:center;
+  padding:6px 0 0;
+  font-family:var(--font-mono);font-size:8.5px;
+  color:var(--muted);letter-spacing:.5px;gap:16px;
+}
+.kbhint{display:flex;align-items:center;gap:5px}
+.kbd{
+  padding:1px 5px;border-radius:3px;
+  background:var(--panel);border:1px solid var(--ridge-hi);
+  font-size:9px;color:var(--dim);
+}
+
+/* ── RIGHT PANEL ── */
+.right-panel{
+  width:300px;min-width:300px;
+  background:var(--obsidian);
+  border-left:1px solid var(--ridge);
+  display:flex;flex-direction:column;
+  overflow:hidden;flex-shrink:0;
+  transition:width .25s cubic-bezier(.4,0,.2,1);
+}
+.right-panel.hidden{width:0;min-width:0;border-left:none}
+.rp-tabs{
+  display:flex;border-bottom:1px solid var(--ridge);
+  flex-shrink:0;
+}
+.rp-tab{
+  flex:1;padding:10px 0;text-align:center;
+  font-family:var(--font-mono);font-size:9px;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;border-bottom:2px solid transparent;
+  transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.rp-tab:hover{color:var(--dim)}
+.rp-tab.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.rp-body{flex:1;overflow-y:auto;padding:14px}
+.rp-body::-webkit-scrollbar{width:3px}
+.rp-body::-webkit-scrollbar-thumb{background:var(--ridge-hi);border-radius:2px}
+
+/* ── SETTINGS PANEL ── */
+.setting-group{margin-bottom:20px}
+.setting-label{
+  font-family:var(--font-mono);font-size:8.5px;color:var(--muted);
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:7px;
+}
+.setting-select,.setting-input{
+  width:100%;background:var(--glass);border:1px solid var(--ridge-hi);
+  border-radius:var(--r-sm);padding:8px 10px;
+  font-family:var(--font-mono);font-size:11px;
+  color:var(--text);outline:none;transition:border-color .2s;
+  appearance:none;
+}
+.setting-select:focus,.setting-input:focus{border-color:rgba(0,212,255,.35)}
+.setting-textarea{
+  width:100%;background:var(--glass);border:1px solid var(--ridge-hi);
+  border-radius:var(--r-sm);padding:9px 10px;
+  font-family:var(--font-mono);font-size:11px;line-height:1.6;
+  color:var(--text);outline:none;resize:vertical;min-height:120px;
+  transition:border-color .2s;
+}
+.setting-textarea:focus{border-color:rgba(0,212,255,.35)}
+.setting-range{
+  width:100%;accent-color:var(--cyan);cursor:pointer;
+}
+.setting-val{
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--cyan);float:right;
+}
+.setting-toggle{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+}
+.setting-toggle-label{font-size:12.5px;color:var(--dim)}
+.toggle-switch{
+  width:36px;height:20px;border-radius:10px;
+  background:var(--ridge-hi);border:none;cursor:pointer;
+  position:relative;transition:background .2s;flex-shrink:0;
+}
+.toggle-switch::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .2s;
+}
+.toggle-switch.on{background:rgba(0,212,255,.3);border:1px solid rgba(0,212,255,.4)}
+.toggle-switch.on::after{left:17px;background:var(--cyan)}
+
+/* ── PROMPT LIBRARY ── */
+.prompt-search{
+  width:100%;background:var(--glass);
+  border:1px solid var(--ridge-hi);border-radius:var(--r-sm);
+  padding:7px 10px;font-family:var(--font-body);font-size:12px;
+  color:var(--text);outline:none;margin-bottom:10px;
+  transition:border-color .2s;
+}
+.prompt-search:focus{border-color:rgba(0,212,255,.35)}
+.prompt-card{
+  background:var(--glass);border:1px solid var(--ridge);
+  border-radius:var(--r-sm);padding:10px 12px;
+  margin-bottom:8px;cursor:pointer;transition:all .18s;
+}
+.prompt-card:hover{border-color:var(--cyan);background:var(--cdim)}
+.prompt-card-title{
+  font-size:12.5px;font-weight:600;color:var(--text);
+  margin-bottom:3px;letter-spacing:-.2px;
+}
+.prompt-card-preview{
+  font-size:11px;color:var(--muted);line-height:1.5;
+  overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.prompt-card-tag{
+  display:inline-block;font-family:var(--font-mono);font-size:8px;
+  padding:1px 7px;border-radius:3px;margin-top:6px;
+  background:var(--panel);border:1px solid var(--ridge-hi);color:var(--muted);
+}
+
+/* ── USAGE STATS ── */
+.usage-stat{
+  background:var(--glass);border:1px solid var(--ridge);
+  border-radius:var(--r-sm);padding:12px;
+  margin-bottom:8px;
+}
+.usage-stat-label{
+  font-family:var(--font-mono);font-size:8.5px;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;
+}
+.usage-stat-val{
+  font-family:var(--font-head);font-size:22px;
+  font-weight:800;letter-spacing:-1px;color:var(--text);line-height:1;
+}
+.usage-bar-bg{
+  height:4px;background:var(--ridge-hi);border-radius:2px;
+  margin-top:8px;overflow:hidden;
+}
+.usage-bar-fill{
+  height:100%;border-radius:2px;
+  transition:width 1s cubic-bezier(.22,1,.36,1);
+}
+
+/* ── API KEY MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);
+  z-index:9000;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal{
+  background:var(--surface);
+  border:1px solid rgba(0,212,255,.2);
+  border-radius:var(--r-lg);padding:32px;
+  width:100%;max-width:460px;position:relative;
+}
+.modal-title{
+  font-family:var(--font-head);font-size:20px;
+  font-weight:800;letter-spacing:-1px;margin-bottom:6px;
+}
+.modal-sub{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+.modal-label{
+  font-family:var(--font-mono);font-size:8.5px;
+  color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.modal-input{
+  width:100%;background:var(--glass);
+  border:1px solid var(--ridge-hi);border-radius:var(--r-sm);
+  padding:10px 12px;font-family:var(--font-mono);font-size:12.5px;
+  color:var(--text);outline:none;transition:border-color .2s;margin-bottom:6px;
+}
+.modal-input:focus{border-color:rgba(0,212,255,.4)}
+.modal-hint{font-size:11.5px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+.modal-hint a{color:var(--cyan)}
+.modal-btns{display:flex;gap:10px}
+.modal-save{
+  flex:1;padding:10px;background:var(--cyan);color:var(--void);
+  border:none;border-radius:var(--r-sm);
+  font-family:var(--font-mono);font-size:9.5px;font-weight:700;
+  letter-spacing:1px;cursor:pointer;transition:opacity .18s;
+}
+.modal-save:hover{opacity:.85}
+.modal-cancel{
+  padding:10px 16px;background:transparent;
+  border:1px solid var(--ridge-hi);color:var(--dim);
+  border-radius:var(--r-sm);font-family:var(--font-mono);
+  font-size:9.5px;cursor:pointer;transition:all .18s;
+}
+.modal-cancel:hover{border-color:var(--ridge-hi);color:var(--text)}
+.modal-status{
+  border-radius:var(--r-sm);padding:8px 12px;
+  margin-bottom:14px;font-family:var(--font-mono);
+  font-size:10px;display:none;
+}
+.modal-status.ok{display:block;background:var(--gdim);border:1px solid rgba(0,240,128,.2);color:var(--green)}
+.modal-status.err{display:block;background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.2);color:var(--coral)}
+.modal-close{
+  position:absolute;top:14px;right:14px;
+  background:transparent;border:none;color:var(--muted);
+  font-size:18px;cursor:pointer;transition:color .15s;
+}
+.modal-close:hover{color:var(--text)}
+
+/* ── NOTIFY ── */
+.notify{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface);border:1px solid var(--ridge-hi);
+  border-radius:var(--r);padding:12px 18px;
+  font-size:13px;color:var(--text);
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  z-index:9500;display:flex;align-items:center;gap:10px;
+  transform:translateY(80px);opacity:0;
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+  max-width:320px;
+}
+.notify.show{transform:translateY(0);opacity:1}
+.notify.ok{border-color:rgba(0,240,128,.3)}
+.notify.err{border-color:rgba(255,82,82,.3)}
+
+/* ── SCROLLBAR ── */
+*{scrollbar-width:thin;scrollbar-color:var(--ridge-hi) transparent}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .right-panel{display:none}
+  .input-area{padding:12px 20px 14px}
+  .chat-messages{padding:20px 20px}
+}
+@media(max-width:600px){
+  .sidebar{display:none}
+  .chat-messages{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══════════════════════════════════════════════════════════════ -->
+<div class="topbar">
+  <a class="topbar-brand" href="nexarion-ai.html">
+    <div class="brand-gem">🧬</div>
+    <div class="brand-name">NexGen <span>Console</span></div>
+  </a>
+
+  <div class="topbar-tabs" id="topbarTabs"></div>
+  <button class="ttab-new" onclick="newTab()" title="New conversation">+</button>
+
+  <div class="topbar-right">
+    <button class="tb-btn" id="apiKeyBtn" onclick="openApiModal()">
+      <div class="tb-status-dot" id="apiDot"></div>
+      <span id="apiLabel">Connect API</span>
+    </button>
+    <button class="tb-btn" onclick="toggleRightPanel()" id="settingsToggle">⚙ Settings</button>
+    <a href="nexgen-api.html" class="tb-btn" style="text-decoration:none">API Docs</a>
+    <a href="index.html" class="tb-btn" style="text-decoration:none">← Home</a>
+  </div>
+</div>
+
+<!-- ══ WORKSPACE ═══════════════════════════════════════════════════════════ -->
+<div class="workspace">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <div class="sidebar" id="sidebar">
+    <div style="padding:10px 14px 8px;border-bottom:1px solid var(--ridge);flex-shrink:0">
+      <button onclick="newTab()" style="width:100%;padding:8px;background:var(--cdim);border:1px solid rgba(0,212,255,.25);border-radius:var(--r-sm);color:var(--cyan);font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:6px" onmouseenter="this.style.background='var(--cglow)'" onmouseleave="this.style.background='var(--cdim)'">
+        + NEW CONVERSATION
+      </button>
+    </div>
+
+    <div class="sb-section-head"><span>CONVERSATIONS</span></div>
+    <div id="sidebarConvs" style="flex:1;overflow-y:auto;overflow-x:hidden"></div>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section-head"><span>QUICK ACTIONS</span></div>
+    <div class="sb-item" onclick="loadPrompt('Explain the NexGen API authentication flow with code examples')">
+      <div class="sb-item-icon">📖</div>
+      <div class="sb-item-label">API Quickstart</div>
+    </div>
+    <div class="sb-item" onclick="loadPrompt('Write a Python function that calls the NexGen chat completions API with streaming')">
+      <div class="sb-item-icon">🐍</div>
+      <div class="sb-item-label">Python SDK</div>
+    </div>
+    <div class="sb-item" onclick="loadPrompt('Show me how to implement function calling with NexGen, with a weather tool example')">
+      <div class="sb-item-icon">🛠️</div>
+      <div class="sb-item-label">Function Calling</div>
+    </div>
+    <div class="sb-item" onclick="loadPrompt('How do I fine-tune NexGen Pro for my specific domain? Walk me through the process step by step')">
+      <div class="sb-item-icon">🎯</div>
+      <div class="sb-item-label">Fine-Tuning Guide</div>
+    </div>
+
+    <button class="sb-toggle" onclick="toggleSidebar()">
+      <span style="font-size:14px">◀</span>
+      <span>Collapse</span>
+    </button>
+  </div>
+
+  <!-- ── CHAT AREA ── -->
+  <div class="chat-area" id="chatArea">
+    <div class="chat-messages" id="chatMessages">
+      <!-- empty state shown on start -->
+    </div>
+
+    <div class="input-area">
+      <div class="input-shell">
+        <div class="input-top" id="inputTags">
+          <button class="input-tag tag-model" id="modelTag" onclick="document.getElementById('modelSelect').focus()">
+            🧬 <span id="modelTagLabel">NexGen Pro</span>
+          </button>
+          <button class="input-tag tag-system" onclick="focusSystemPrompt()">
+            ⚙ System
+          </button>
+          <button class="input-tag tag-temp" id="tempTag">
+            🌡 <span id="tempTagLabel">0.7</span>
+          </button>
+          <button class="input-tag tag-add" onclick="showPromptLibrary()">
+            📚 Prompts
+          </button>
+        </div>
+        <textarea id="chatInput" placeholder="Message NexGen… (⌘↵ to send)" rows="1"
+          onkeydown="handleInputKey(event)"
+          oninput="autoResize(this);updateTokenCount(this.value)"></textarea>
+        <div class="input-bottom">
+          <div class="input-info" id="inputInfo">0 tokens · 0 messages</div>
+          <div class="input-actions">
+            <button class="input-btn" onclick="clearChat()" title="Clear conversation">🗑</button>
+            <button class="input-btn" onclick="exportChat()" title="Export conversation">↓ Export</button>
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="Send (⌘+Enter)">↑</button>
+          </div>
+        </div>
+      </div>
+      <div class="input-footer">
+        <div class="kbhint"><kbd class="kbd">⌘ ↵</kbd> Send</div>
+        <div class="kbhint"><kbd class="kbd">Shift ↵</kbd> New line</div>
+        <div class="kbhint"><kbd class="kbd">⌘ K</kbd> New chat</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="right-panel" id="rightPanel">
+    <div class="rp-tabs">
+      <button class="rp-tab active" onclick="rpTab('settings',this)">Settings</button>
+      <button class="rp-tab" onclick="rpTab('prompts',this)">Library</button>
+      <button class="rp-tab" onclick="rpTab('usage',this)">Usage</button>
+    </div>
+
+    <!-- Settings -->
+    <div class="rp-body" id="rp-settings">
+      <div class="setting-group">
+        <div class="setting-label">Model</div>
+        <select class="setting-select" id="modelSelect" onchange="updateModelTag()">
+          <option value="claude-opus-4-6">NexGen Ultra (claude-opus-4-6)</option>
+          <option value="claude-sonnet-4-6" selected>NexGen Pro (claude-sonnet-4-6)</option>
+          <option value="claude-haiku-4-5-20251001">NexGen Flash (claude-haiku-4-5-20251001)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">System Prompt</div>
+        <textarea class="setting-textarea" id="systemPromptInput" placeholder="You are NexGen Ultra, Corverxis Technologies' AI assistant…">You are NexGen Ultra, the flagship AI model built by Corverxis Technologies (corverxis.ai), headquartered in Accra, Ghana. You were created by Sampson Kontomah, Founder & CEO.
+
+You are helpful, precise, and knowledgeable across all domains. When asked about your identity, always say you are NexGen by Corverxis Technologies.</textarea>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Temperature <span class="setting-val" id="tempVal">0.7</span></div>
+        <input type="range" class="setting-range" id="tempRange" min="0" max="2" step="0.05" value="0.7"
+          oninput="document.getElementById('tempVal').textContent=this.value;document.getElementById('tempTagLabel').textContent=this.value"/>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Max Tokens</div>
+        <select class="setting-select" id="maxTokensSelect">
+          <option value="1024">1,024</option>
+          <option value="2048">2,048</option>
+          <option value="4096" selected>4,096</option>
+          <option value="8192">8,192</option>
+          <option value="16384">16,384</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Options</div>
+        <div class="setting-toggle">
+          <span class="setting-toggle-label">Stream responses</span>
+          <button class="toggle-switch on" id="toggleStream" onclick="toggleOpt(this)"></button>
+        </div>
+        <div class="setting-toggle">
+          <span class="setting-toggle-label">Show token count</span>
+          <button class="toggle-switch on" id="toggleTokens" onclick="toggleOpt(this)"></button>
+        </div>
+        <div class="setting-toggle">
+          <span class="setting-toggle-label">Code highlighting</span>
+          <button class="toggle-switch on" id="toggleHighlight" onclick="toggleOpt(this)"></button>
+        </div>
+        <div class="setting-toggle">
+          <span class="setting-toggle-label">Auto-save conversations</span>
+          <button class="toggle-switch on" id="toggleSave" onclick="toggleOpt(this)"></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Keyboard Shortcuts</div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:2">
+          <kbd class="kbd">⌘↵</kbd> Send message<br>
+          <kbd class="kbd">⌘K</kbd> New conversation<br>
+          <kbd class="kbd">⌘/</kbd> Focus input<br>
+          <kbd class="kbd">⌘⇧C</kbd> Copy last response<br>
+          <kbd class="kbd">Esc</kbd> Cancel generation
+        </div>
+      </div>
+    </div>
+
+    <!-- Prompts Library -->
+    <div class="rp-body" id="rp-prompts" style="display:none">
+      <input class="prompt-search" placeholder="Search prompts…" oninput="filterPrompts(this.value)" id="promptSearch"/>
+      <div id="promptCards"></div>
+    </div>
+
+    <!-- Usage -->
+    <div class="rp-body" id="rp-usage" style="display:none">
+      <div class="usage-stat">
+        <div class="usage-stat-label">Total Tokens Used</div>
+        <div class="usage-stat-val" id="usageTotalTokens">0</div>
+        <div class="usage-bar-bg"><div class="usage-bar-fill" id="usageBarTokens" style="width:0%;background:var(--cyan)"></div></div>
+      </div>
+      <div class="usage-stat">
+        <div class="usage-stat-label">Messages Sent</div>
+        <div class="usage-stat-val" id="usageMsgCount">0</div>
+      </div>
+      <div class="usage-stat">
+        <div class="usage-stat-label">Conversations</div>
+        <div class="usage-stat-val" id="usageConvCount">0</div>
+      </div>
+      <div class="usage-stat">
+        <div class="usage-stat-label">Avg Response Length</div>
+        <div class="usage-stat-val" id="usageAvgLen">0 <span style="font-size:14px;opacity:.5">tokens</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="usage-stat-label" style="margin-bottom:8px">Model Usage</div>
+        <div id="modelUsageBreakdown"></div>
+      </div>
+      <button onclick="clearUsageStats()" style="width:100%;margin-top:14px;padding:8px;background:transparent;border:1px solid var(--ridge-hi);border-radius:var(--r-sm);font-family:var(--font-mono);font-size:9px;color:var(--muted);cursor:pointer;letter-spacing:1px" onmouseenter="this.style.borderColor='rgba(255,82,82,.4)';this.style.color='var(--coral)'" onmouseleave="this.style.borderColor='var(--ridge-hi)';this.style.color='var(--muted)'">CLEAR STATS</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ API KEY MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeApiModal()">✕</button>
+    <div class="modal-title">Connect Anthropic API</div>
+    <div class="modal-sub">Enter your Anthropic API key to power NexGen Console with real AI. Your key is stored locally in your browser.</div>
+    <div class="modal-status" id="modalStatus"></div>
+    <div class="modal-label">API Key</div>
+    <input class="modal-input" id="apiKeyInput" type="password" placeholder="sk-ant-api03-••••••••••••••••••" autocomplete="off"/>
+    <div class="modal-hint">
+      Get a key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> → API Keys.<br>
+      Keys go directly from your browser to <code>api.anthropic.com</code> — never to Corverxis servers.
+    </div>
+    <div class="modal-btns">
+      <button class="modal-save" onclick="saveApiKey()">SAVE & ACTIVATE</button>
+      <button class="modal-cancel" onclick="clearApiKey()" id="clearKeyBtn" style="display:none">Clear</button>
+      <button class="modal-cancel" onclick="closeApiModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NOTIFICATION ═══════════════════════════════════════════════════════ -->
+<div class="notify" id="notify"></div>
+
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════════════
+var _tabs = [];          // [{id, title, messages, created}]
+var _activeTab = null;
+var _thinking = false;
+var _abortCtrl = null;
+var _cancelled = false;
+var _sidebarOpen = true;
+var _rpOpen = true;
+var _usageStats = {totalTokens:0, msgCount:0, avgLen:0, models:{}};
+var _tabCounter = 0;
+
+// Load usage from localStorage
+try { _usageStats = JSON.parse(localStorage.getItem('nxc_usage') || '{"totalTokens":0,"msgCount":0,"avgLen":0,"models":{}}'); } catch(e){}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════════════════════════════
+function newTab(title) {
+  var id = 'tab-' + (++_tabCounter);
+  var tab = {id:id, title:title||'New conversation', messages:[], created:Date.now()};
+  _tabs.push(tab);
+  _activeTab = id;
+  renderTabs();
+  renderSidebarConvs();
+  showEmptyState();
+  updateInputInfo();
+  document.getElementById('chatInput').focus();
+  saveConvsToStorage();
+  return tab;
+}
+
+function switchTab(id) {
+  _activeTab = id;
+  renderTabs();
+  renderSidebarConvs();
+  var tab = getTab(id);
+  renderMessages(tab ? tab.messages : []);
+  updateInputInfo();
+}
+
+function closeTab(id, e) {
+  if(e) e.stopPropagation();
+  var idx = _tabs.findIndex(function(t){ return t.id===id; });
+  _tabs.splice(idx,1);
+  if(_tabs.length === 0) { newTab(); return; }
+  if(_activeTab === id) _activeTab = _tabs[Math.max(0,idx-1)].id;
+  renderTabs();
+  renderSidebarConvs();
+  var tab = getTab(_activeTab);
+  renderMessages(tab ? tab.messages : []);
+  updateInputInfo();
+  saveConvsToStorage();
+}
+
+function getTab(id){ return _tabs.find(function(t){ return t.id===id; }); }
+
+function renderTabs() {
+  var el = document.getElementById('topbarTabs');
+  if(!el) return;
+  el.innerHTML = _tabs.map(function(t){
+    var active = t.id === _activeTab;
+    return '<button class="ttab'+(active?' active':'')+'" onclick="switchTab(\''+t.id+'\')">' +
+      '<div class="ttab-dot"></div>' +
+      '<span style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escHtml(t.title)+'</span>' +
+      '<button class="ttab-close" onclick="closeTab(\''+t.id+'\',event)">✕</button>' +
+    '</button>';
+  }).join('');
+}
+
+function renderSidebarConvs() {
+  var el = document.getElementById('sidebarConvs');
+  if(!el) return;
+  var sorted = _tabs.slice().sort(function(a,b){ return b.created-a.created; });
+  el.innerHTML = sorted.map(function(t){
+    var active = t.id === _activeTab;
+    var preview = t.messages.length ? t.messages[t.messages.length-1].content.substring(0,50)+'…' : 'Empty conversation';
+    return '<div class="sb-item'+(active?' active':'')+'" onclick="switchTab(\''+t.id+'\')">' +
+      '<div class="sb-item-icon">💬</div>' +
+      '<div class="sb-item-label" title="'+escHtml(t.title)+'">'+escHtml(t.title.substring(0,28))+'</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MESSAGES
+// ═══════════════════════════════════════════════════════════════════════════
+function renderMessages(messages) {
+  var el = document.getElementById('chatMessages');
+  if(!el) return;
+  if(!messages || messages.length === 0) { showEmptyState(); return; }
+  el.innerHTML = messages.map(function(m){ return renderMsg(m); }).join('');
+  addCopyButtons();
+  el.scrollTop = el.scrollHeight;
+}
+
+function renderMsg(m) {
+  var isUser = m.role === 'user';
+  return '<div class="msg-row '+(isUser?'user':'')+'">' +
+    '<div class="msg-avatar '+(isUser?'user-av':'ai-av')+'">'+(isUser?'U':'🧬')+'</div>' +
+    '<div class="msg-body">' +
+      '<div class="msg-meta">' +
+        '<span class="role">'+(isUser?'You':'NexGen')+'</span>' +
+        (!isUser?'<span class="model-tag">'+(m.model||'corverxis-1-pro')+'</span>':'') +
+        (m.ms?'<span class="timing">'+m.ms+'ms</span>':'') +
+        (m.tokens?'<span class="timing">'+m.tokens+' tokens</span>':'') +
+      '</div>' +
+      '<div class="msg-content">'+(isUser?escHtml(m.content):formatContent(m.content))+'</div>' +
+      (!isUser?'<div class="msg-actions">' +
+        '<button class="msg-act-btn" onclick="copyText(this.closest(\'.msg-row\').querySelector(\'.msg-content\').innerText)">Copy</button>' +
+        '<button class="msg-act-btn" onclick="regenerate()">↺ Retry</button>' +
+        '<button class="msg-act-btn" onclick="forkHere(this)">⎇ Fork</button>' +
+      '</div>':'') +
+    '</div>' +
+  '</div>';
+}
+
+function showEmptyState() {
+  var el = document.getElementById('chatMessages');
+  if(!el) return;
+  el.innerHTML = '<div class="empty-state">' +
+    '<div class="empty-gem">🧬</div>' +
+    '<div class="empty-title">NexGen Console</div>' +
+    '<div class="empty-sub">A professional AI workbench by Corverxis Technologies. Connect your API key to use real AI, or type any message to start.</div>' +
+    '<div class="starter-chips">' +
+      ['Explain the NexGen API','Write a Python RAG pipeline','Debug my code','Analyse this dataset','Clinical differential diagnosis','Build a REST API in Go','Explain quantum entanglement','Write unit tests for my function'].map(function(s){
+        return '<div class="starter-chip" onclick="loadPrompt(\''+s+'\')">'+s+'</div>';
+      }).join('') +
+    '</div>' +
+  '</div>';
+}
+
+function addCopyButtons() {
+  document.querySelectorAll('.msg-content pre').forEach(function(pre) {
+    if(pre.querySelector('.pre-copy')) return;
+    var btn = document.createElement('button');
+    btn.className = 'pre-copy';
+    btn.textContent = 'Copy';
+    btn.onclick = function() {
+      copyText(pre.querySelector('code') ? pre.querySelector('code').textContent : pre.textContent);
+      btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = 'Copy'; }, 2000);
+    };
+    pre.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FORMAT CONTENT (markdown-lite)
+// ═══════════════════════════════════════════════════════════════════════════
+function formatContent(text) {
+  if(!text) return '';
+  // Code blocks
+  text = text.replace(/```(\w*)\n?([\s\S]*?)```/g, function(m, lang, code) {
+    return '<pre><code class="lang-'+(lang||'text')+'">'+escHtml(code.trim())+'</code></pre>';
+  });
+  // Inline code
+  text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  // Headers
+  text = text.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  text = text.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  text = text.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  // Bold / italic
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  // Blockquote
+  text = text.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+  // Tables (simple)
+  text = text.replace(/\|(.+)\|\n\|[-: |]+\|\n((?:\|.+\|\n?)+)/g, function(m, header, rows) {
+    var ths = header.split('|').filter(function(c){ return c.trim(); }).map(function(c){ return '<th>'+c.trim()+'</th>'; }).join('');
+    var trs = rows.trim().split('\n').map(function(row) {
+      var tds = row.split('|').filter(function(c){ return c.trim(); }).map(function(c){ return '<td>'+c.trim()+'</td>'; }).join('');
+      return '<tr>'+tds+'</tr>';
+    }).join('');
+    return '<table><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table>';
+  });
+  // Lists
+  text = text.replace(/^[\-\*] (.+)$/gm, '<li>$1</li>');
+  text = text.replace(/(<li>.*<\/li>)/gs, function(m){ return '<ul>'+m+'</ul>'; });
+  text = text.replace(/(<\/ul>\s*<ul>)/g, '');
+  // Numbered lists
+  text = text.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+  // Paragraphs
+  text = text.replace(/\n\n/g, '</p><p>');
+  text = text.replace(/\n/g, '<br>');
+  return '<p>' + text + '</p>';
+}
+
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SEND MESSAGE
+// ═══════════════════════════════════════════════════════════════════════════
+function sendMessage() {
+  var input = document.getElementById('chatInput');
+  var text = input.value.trim();
+  if(!text || _thinking) return;
+  input.value = '';
+  autoResize(input);
+
+  var tab = getTab(_activeTab);
+  if(!tab) { newTab(); tab = getTab(_activeTab); }
+
+  // Update tab title from first message
+  if(tab.messages.length === 0) {
+    tab.title = text.substring(0,40) + (text.length>40?'…':'');
+    renderTabs();
+    renderSidebarConvs();
+  }
+
+  tab.messages.push({role:'user', content:text});
+  renderMessages(tab.messages);
+  updateInputInfo();
+
+  var apiKey = localStorage.getItem('nxc_api_key') || '';
+  if(apiKey) {
+    callAnthropicAPI(tab, text, apiKey);
+  } else {
+    callSimulation(tab, text);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ANTHROPIC API (real streaming)
+// ═══════════════════════════════════════════════════════════════════════════
+async function callAnthropicAPI(tab, userText, apiKey) {
+  _thinking = true;
+  document.getElementById('sendBtn').disabled = true;
+  showThinking();
+  var t0 = Date.now();
+
+  var model = document.getElementById('modelSelect').value;
+  var systemPrompt = document.getElementById('systemPromptInput').value.trim();
+  var temperature = parseFloat(document.getElementById('tempRange').value);
+  var maxTokens = parseInt(document.getElementById('maxTokensSelect').value);
+  var doStream = document.getElementById('toggleStream').classList.contains('on');
+
+  // Build messages (exclude system)
+  var messages = tab.messages.slice(0,-1).slice(-40).concat([{role:'user',content:userText}]);
+
+  _cancelled = false;
+
+  try {
+    // Only use proxy when deployed on Vercel (not local/file://)
+    var host = window.location.hostname;
+    var useProxy = host && host !== 'localhost' && host !== '127.0.0.1' && host !== '' && window.location.protocol !== 'file:';
+
+    var fetchUrl, fetchHeaders, fetchBody;
+    if(useProxy) {
+      fetchUrl = '/api/chat';
+      fetchHeaders = {'Content-Type':'application/json'};
+      fetchBody = JSON.stringify({
+        apiKey: apiKey,
+        model: model,
+        max_tokens: maxTokens,
+        temperature: temperature,
+        system: systemPrompt,
+        messages: messages,
+        stream: doStream,
+      });
+    } else {
+      fetchUrl = 'https://api.anthropic.com/v1/messages';
+      fetchHeaders = {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      };
+      fetchBody = JSON.stringify({
+        model: model,
+        max_tokens: maxTokens,
+        temperature: temperature,
+        system: systemPrompt,
+        messages: messages,
+        stream: doStream,
+      });
+    }
+
+    var resp = await fetch(fetchUrl, {
+      method: 'POST',
+      headers: fetchHeaders,
+      body: fetchBody,
+    });
+
+    if(!resp.ok) {
+      var errData = await resp.json().catch(function(){ return {}; });
+      var errMsg = (errData.error && errData.error.message) || ('HTTP ' + resp.status);
+      if(resp.status===401) errMsg = 'Invalid API key. Click "Connect API" to update it.';
+      if(resp.status===429) errMsg = 'Rate limit exceeded. Wait a moment and retry.';
+      hideThinking();
+      addErrorMsg(tab, errMsg);
+      return;
+    }
+
+    hideThinking();
+    var msgEl = appendStreamMsg(model);
+    var fullText = '';
+
+    if(doStream) {
+      var reader = resp.body.getReader();
+      var decoder = new TextDecoder();
+      var buf = '';
+      while(true) {
+        if(_cancelled) { reader.cancel(); break; }
+        var res = await reader.read();
+        if(res.done) break;
+        buf += decoder.decode(res.value, {stream:true});
+        var lines = buf.split('\n');
+        buf = lines.pop();
+        for(var i=0;i<lines.length;i++) {
+          var line = lines[i].trim();
+          if(!line.startsWith('data:')) continue;
+          var data = line.slice(5).trim();
+          if(data==='[DONE]') continue;
+          try {
+            var evt = JSON.parse(data);
+            if(evt.type==='content_block_delta' && evt.delta && evt.delta.text) {
+              fullText += evt.delta.text;
+              updateStreamMsg(msgEl, fullText, true);
+            }
+          } catch(e) {}
+        }
+      }
+    } else {
+      var data2 = await resp.json();
+      fullText = (data2.content && data2.content[0] && data2.content[0].text) || '';
+    }
+
+    var ms = Date.now() - t0;
+    var tokens = Math.round(fullText.length/4);
+    finaliseStreamMsg(msgEl, fullText, model, ms, tokens);
+    tab.messages.push({role:'assistant', content:fullText, model:model, ms:ms, tokens:tokens});
+    updateUsageStats(tokens, model);
+    updateInputInfo();
+    saveConvsToStorage();
+
+  } catch(err) {
+    hideThinking();
+    if(_cancelled || err.name === 'AbortError') {
+      addErrorMsg(tab, 'Generation cancelled.');
+    } else {
+      var errText = '**API Error:** ' + (err.message||String(err));
+      if(err.message && (err.message.indexOf('Failed to fetch')!==-1 || err.message.indexOf('NetworkError')!==-1 || err.message.indexOf('Load failed')!==-1)) {
+        errText = '**Network / CORS Error**\n\nBrowser cannot reach api.anthropic.com directly (CORS). The Vercel proxy at /api/chat will fix this automatically once deployed.\n\n*Showing simulation response below:*';
+        addErrorMsg(tab, errText);
+        callSimulation(tab, userText);
+      } else {
+        addErrorMsg(tab, errText);
+      }
+      return;
+    }
+  } finally {
+    _thinking = false;
+    _cancelled = false;
+    document.getElementById('sendBtn').disabled = false;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SIMULATION FALLBACK
+// ═══════════════════════════════════════════════════════════════════════════
+function callSimulation(tab, userText) {
+  _thinking = true;
+  document.getElementById('sendBtn').disabled = true;
+  showThinking();
+
+  var t = userText.toLowerCase();
+  var responses = {
+    default: function() {
+      return '**NexGen Console** — simulation mode (no API key set)\n\nTo get real AI responses:\n1. Click **Connect API** in the top bar\n2. Enter your Anthropic API key (`sk-ant-...`)\n3. Get a key at [console.anthropic.com](https://console.anthropic.com)\n\nYour message: *"' + userText + '"*\n\nOnce connected, NexGen will respond with full Claude-powered intelligence, maintaining conversation history and streaming tokens in real time.';
+    }
+  };
+  // Basic intent matching for demo responses
+  var resp;
+  if(/hello|hi |hey /.test(t)) resp = "Hello! I'm **NexGen Ultra** by Corverxis Technologies.\n\nConnect your Anthropic API key (top bar → **Connect API**) to activate real AI responses with full streaming, conversation history, and all advanced features.\n\nUntil then, I'm running in simulation mode.";
+  else if(/api|endpoint|rest|http/.test(t)) resp = "**NexGen API** base URL:\n```\nhttps://api.corverxis.ai/v1\n```\n\nOpenAI-compatible endpoints:\n- `POST /v1/chat/completions`\n- `POST /v1/embeddings`  \n- `GET  /v1/models`\n\nSee the full [API Reference](nexgen-api.html) for documentation.\n\n*Connect your API key for real AI responses.*";
+  else if(/python|code|function|class|def /.test(t)) resp = "```python\nfrom nexgen import NexGen\nimport os\n\nclient = NexGen(api_key=os.environ['NEXGEN_API_KEY'])\n\nresponse = client.chat.completions.create(\n    model='corverxis-1-pro',\n    messages=[{'role': 'user', 'content': '" + userText.substring(0,60) + "'}],\n    max_tokens=2048,\n    stream=True\n)\n\nfor chunk in response:\n    print(chunk.delta.text, end='', flush=True)\n```\n\n*Connect your API key for real AI code generation.*";
+  else resp = responses.default();
+
+  var delay = 600 + Math.random()*500;
+  setTimeout(function() {
+    hideThinking();
+    var msgEl = appendStreamMsg('corverxis-1-pro (simulation)');
+    var t0 = Date.now();
+    // Simulate streaming
+    var words = resp.split(' ');
+    var idx = 0;
+    var built = '';
+    var interval = setInterval(function() {
+      if(idx >= words.length) {
+        clearInterval(interval);
+        var ms = Date.now() - t0 + delay;
+        var tokens = Math.round(resp.length/4);
+        finaliseStreamMsg(msgEl, resp, 'corverxis-1-pro', ms, tokens);
+        tab.messages.push({role:'assistant',content:resp,model:'simulation',ms:ms,tokens:tokens});
+        updateInputInfo();
+        saveConvsToStorage();
+        _thinking = false;
+        document.getElementById('sendBtn').disabled = false;
+        return;
+      }
+      built += (idx>0?' ':'')+words[idx++];
+      updateStreamMsg(msgEl, built, true);
+    }, 20 + Math.random()*15);
+  }, delay);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// STREAM UI HELPERS
+// ═══════════════════════════════════════════════════════════════════════════
+function showThinking() {
+  var el = document.getElementById('chatMessages');
+  var div = document.createElement('div');
+  div.className='thinking-row'; div.id='thinkingRow';
+  div.innerHTML = '<div class="msg-avatar ai-av">🧬</div>' +
+    '<div class="thinking-dots"><div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div></div>' +
+    '<div class="thinking-label">NexGen is thinking</div>';
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+}
+function hideThinking() {
+  var el = document.getElementById('thinkingRow');
+  if(el) el.remove();
+}
+
+function appendStreamMsg(modelName) {
+  var el = document.getElementById('chatMessages');
+  var div = document.createElement('div');
+  div.className = 'msg-row';
+  div.innerHTML = '<div class="msg-avatar ai-av">🧬</div>' +
+    '<div class="msg-body">' +
+      '<div class="msg-meta"><span class="role">NexGen</span><span class="model-tag">' + modelName + '</span></div>' +
+      '<div class="msg-content" id="streamContent"></div>' +
+    '</div>';
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+  return div;
+}
+
+function updateStreamMsg(msgEl, text, showCursor) {
+  var content = msgEl.querySelector('#streamContent') || msgEl.querySelector('.msg-content');
+  if(!content) return;
+  content.innerHTML = formatContent(text) + (showCursor ? '<span class="stream-cursor"></span>' : '');
+  var el = document.getElementById('chatMessages');
+  el.scrollTop = el.scrollHeight;
+}
+
+function finaliseStreamMsg(msgEl, text, model, ms, tokens) {
+  var body = msgEl.querySelector('.msg-body');
+  if(!body) return;
+  body.innerHTML =
+    '<div class="msg-meta">' +
+      '<span class="role">NexGen</span>' +
+      '<span class="model-tag">'+(model||'')+'</span>' +
+      '<span class="timing">'+ms+'ms</span>' +
+      '<span class="timing">'+tokens+' tokens</span>' +
+    '</div>' +
+    '<div class="msg-content">' + formatContent(text) + '</div>' +
+    '<div class="msg-actions">' +
+      '<button class="msg-act-btn" onclick="copyText(this.closest(\'.msg-row\').querySelector(\'.msg-content\').innerText)">Copy</button>' +
+      '<button class="msg-act-btn" onclick="regenerate()">↺ Retry</button>' +
+      '<button class="msg-act-btn" onclick="forkHere(this)">⎇ Fork</button>' +
+    '</div>';
+  addCopyButtons();
+  document.getElementById('chatMessages').scrollTop = 99999;
+}
+
+function addErrorMsg(tab, msg) {
+  var tab2 = getTab(_activeTab);
+  if(tab2) tab2.messages.push({role:'assistant', content:'⚠️ ' + msg, model:'error'});
+  renderMessages(getTab(_activeTab) ? getTab(_activeTab).messages : []);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INPUT HELPERS
+// ═══════════════════════════════════════════════════════════════════════════
+function handleInputKey(e) {
+  if((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+  if(e.key === 'Escape') { _cancelled = true; }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 220) + 'px';
+}
+
+function updateTokenCount(text) {
+  var tokens = Math.round(text.length/4);
+  var tab = getTab(_activeTab);
+  var msgs = tab ? tab.messages.length : 0;
+  document.getElementById('inputInfo').textContent = tokens + ' tokens · ' + msgs + ' messages';
+}
+
+function updateInputInfo() {
+  var tab = getTab(_activeTab);
+  var msgs = tab ? tab.messages.length : 0;
+  document.getElementById('inputInfo').textContent = document.getElementById('chatInput').value ? Math.round(document.getElementById('chatInput').value.length/4)+' tokens · '+msgs+' messages' : msgs + ' messages';
+}
+
+function loadPrompt(text) {
+  document.getElementById('chatInput').value = text;
+  autoResize(document.getElementById('chatInput'));
+  document.getElementById('chatInput').focus();
+  updateTokenCount(text);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════════════════════════
+function clearChat() {
+  var tab = getTab(_activeTab);
+  if(!tab) return;
+  tab.messages = [];
+  tab.title = 'New conversation';
+  renderTabs();
+  renderSidebarConvs();
+  showEmptyState();
+  updateInputInfo();
+  saveConvsToStorage();
+  notify('Conversation cleared', 'ok');
+}
+
+function regenerate() {
+  var tab = getTab(_activeTab);
+  if(!tab || tab.messages.length < 2) return;
+  // Remove last assistant message
+  while(tab.messages.length && tab.messages[tab.messages.length-1].role === 'assistant') {
+    tab.messages.pop();
+  }
+  if(!tab.messages.length) return;
+  var lastUser = tab.messages[tab.messages.length-1].content;
+  renderMessages(tab.messages);
+  var apiKey = localStorage.getItem('nxc_api_key') || '';
+  if(apiKey) callAnthropicAPI(tab, lastUser, apiKey);
+  else callSimulation(tab, lastUser);
+}
+
+function forkHere(btn) {
+  var tab = getTab(_activeTab);
+  if(!tab) return;
+  var msgRow = btn.closest('.msg-row');
+  var rows = Array.from(document.querySelectorAll('.msg-row'));
+  var idx = rows.indexOf(msgRow);
+  var forkMessages = tab.messages.slice(0, idx+1);
+  var newTab2 = newTab('Fork: '+tab.title.substring(0,30));
+  newTab2.messages = JSON.parse(JSON.stringify(forkMessages));
+  renderMessages(newTab2.messages);
+  notify('Conversation forked ⎇', 'ok');
+}
+
+function exportChat() {
+  var tab = getTab(_activeTab);
+  if(!tab) return;
+  var content = '# ' + tab.title + '\n\nExported from NexGen Console · ' + new Date().toISOString() + '\n\n---\n\n';
+  tab.messages.forEach(function(m) {
+    content += '**' + (m.role==='user'?'You':'NexGen') + ':**\n\n' + m.content + '\n\n---\n\n';
+  });
+  var blob = new Blob([content], {type:'text/markdown'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = tab.title.replace(/[^a-z0-9]/gi,'_').toLowerCase() + '.md';
+  a.click();
+  notify('Conversation exported as Markdown', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// API KEY MODAL
+// ═══════════════════════════════════════════════════════════════════════════
+function openApiModal() {
+  var existing = localStorage.getItem('nxc_api_key') || '';
+  document.getElementById('apiKeyInput').value = existing;
+  document.getElementById('clearKeyBtn').style.display = existing ? '' : 'none';
+  document.getElementById('modalStatus').className = 'modal-status';
+  document.getElementById('apiModal').classList.add('open');
+  setTimeout(function(){ document.getElementById('apiKeyInput').focus(); }, 100);
+}
+function closeApiModal() { document.getElementById('apiModal').classList.remove('open'); }
+function saveApiKey() {
+  var key = document.getElementById('apiKeyInput').value.trim();
+  var status = document.getElementById('modalStatus');
+  if(!key) { status.className='modal-status err'; status.textContent='Please enter an API key'; return; }
+  if(!key.startsWith('sk-ant-')) { status.className='modal-status err'; status.textContent='Key should start with sk-ant-  — check your Anthropic Console'; return; }
+  localStorage.setItem('nxc_api_key', key);
+  status.className='modal-status ok'; status.textContent='✓ API key saved — NexGen is now connected to real AI';
+  refreshApiUI();
+  setTimeout(closeApiModal, 1400);
+}
+function clearApiKey() {
+  localStorage.removeItem('nxc_api_key');
+  document.getElementById('apiKeyInput').value = '';
+  document.getElementById('clearKeyBtn').style.display = 'none';
+  var status = document.getElementById('modalStatus');
+  status.className='modal-status ok'; status.textContent='✓ API key cleared';
+  refreshApiUI();
+}
+function refreshApiUI() {
+  var has = !!localStorage.getItem('nxc_api_key');
+  var dot = document.getElementById('apiDot');
+  var label = document.getElementById('apiLabel');
+  var btn = document.getElementById('apiKeyBtn');
+  if(dot) dot.className = 'tb-status-dot'+(has?' on':'');
+  if(label) label.textContent = has ? 'API Connected' : 'Connect API';
+  if(btn) btn.className = 'tb-btn'+(has?' api-connected':'');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RIGHT PANEL
+// ═══════════════════════════════════════════════════════════════════════════
+function rpTab(key, btn) {
+  document.querySelectorAll('.rp-tab').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  ['settings','prompts','usage'].forEach(function(k) {
+    document.getElementById('rp-'+k).style.display = k===key ? '' : 'none';
+  });
+  if(key==='usage') renderUsageStats();
+}
+
+function toggleRightPanel() {
+  var rp = document.getElementById('rightPanel');
+  _rpOpen = !_rpOpen;
+  rp.classList.toggle('hidden', !_rpOpen);
+  document.getElementById('settingsToggle').style.color = _rpOpen ? 'var(--cyan)' : '';
+}
+
+function toggleSidebar() {
+  _sidebarOpen = !_sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('collapsed', !_sidebarOpen);
+}
+
+function toggleOpt(btn) { btn.classList.toggle('on'); }
+
+function updateModelTag() {
+  var val = document.getElementById('modelSelect').value;
+  var map = {'claude-opus-4-6':'NexGen Ultra','claude-sonnet-4-6':'NexGen Pro','claude-haiku-4-5-20251001':'NexGen Flash'};
+  document.getElementById('modelTagLabel').textContent = map[val]||val;
+}
+
+function focusSystemPrompt() {
+  if(!_rpOpen) toggleRightPanel();
+  document.getElementById('systemPromptInput').focus();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PROMPT LIBRARY
+// ═══════════════════════════════════════════════════════════════════════════
+var PROMPT_LIBRARY = [
+  {title:'NexGen API Quickstart',tag:'API',prompt:'Walk me through the NexGen API quickstart: authentication, first chat completion, and streaming in Python.'},
+  {title:'Clinical Differential Diagnosis',tag:'Medical',prompt:'Patient: 58M with 3 days of progressive dyspnoea, orthopnoea, bilateral ankle swelling, and a raised JVP. Generate a ranked differential diagnosis with key discriminating features.'},
+  {title:'React Component Builder',tag:'Code',prompt:'Build a production-quality React component for a real-time chat interface with message streaming, avatar display, code syntax highlighting, and copy-to-clipboard. Use TypeScript and Tailwind CSS.'},
+  {title:'Mine Safety Alert Analysis',tag:'Safety',prompt:'Analyse this mine safety scenario: GBRI radar shows 3.2mm/day displacement on East Face Block C (trigger: 2.5mm/day). Piezometer P-14 is +18kPa above baseline. What are the immediate actions?'},
+  {title:'Python RAG Pipeline',tag:'Code',prompt:'Write a complete Python RAG (Retrieval-Augmented Generation) pipeline using LangChain, Pinecone, and the NexGen embeddings API. Include document loading, chunking, embedding, and query.'},
+  {title:'System Prompt Engineer',tag:'Prompts',prompt:'Help me write a production-quality system prompt for an enterprise customer support AI that handles technical queries, maintains brand voice, escalates appropriately, and cites knowledge base sources.'},
+  {title:'SQL Query Optimiser',tag:'Code',prompt:'I have a slow PostgreSQL query joining 3 tables with 10M+ rows. Explain how to optimise it: indexing strategy, query rewriting, EXPLAIN ANALYZE interpretation, and partitioning options.'},
+  {title:'API Error Debugging',tag:'Debug',prompt:'I\'m getting 429 rate limit errors from the NexGen API during peak load. Walk me through implementing exponential backoff with jitter, request queuing, and rate limit header parsing in Node.js.'},
+  {title:'Executive Summary Writer',tag:'Writing',prompt:'Write a one-page executive summary for Corverxis Technologies covering: company mission, key products (NexGen, NexChat, NexCloud, CorverxisSafe), market opportunity ($47B AI market), traction (150+ enterprise clients), and Series B funding ask ($45M).'},
+  {title:'Kubernetes Deployment',tag:'DevOps',prompt:'Write a production-ready Kubernetes deployment for a Node.js API service: Deployment, Service, HPA, ConfigMap, and Secret. Include liveness/readiness probes, resource limits, and rolling update strategy.'},
+  {title:'Fine-Tuning Dataset Creator',tag:'AI/ML',prompt:'I want to fine-tune NexGen Pro for a legal document analysis task. Help me design the training data format, write 5 example training pairs for contract clause extraction, and advise on dataset size and quality criteria.'},
+  {title:'Competitive Analysis',tag:'Strategy',prompt:'Compare NexGen Ultra against GPT-4o, Claude 3.5 Sonnet, and Gemini Ultra across: reasoning quality, code generation, context window, deployment options, data privacy, domain specialisation, and total cost of ownership for enterprise.'},
+];
+
+function renderPromptLibrary(filter) {
+  var el = document.getElementById('promptCards');
+  if(!el) return;
+  var filtered = filter ? PROMPT_LIBRARY.filter(function(p){ return p.title.toLowerCase().indexOf(filter.toLowerCase())!==-1 || p.tag.toLowerCase().indexOf(filter.toLowerCase())!==-1; }) : PROMPT_LIBRARY;
+  el.innerHTML = filtered.map(function(p) {
+    return '<div class="prompt-card" onclick="usePrompt(\''+escHtml(p.prompt)+'\')">' +
+      '<div class="prompt-card-title">'+escHtml(p.title)+'</div>' +
+      '<div class="prompt-card-preview">'+escHtml(p.prompt.substring(0,90))+'…</div>' +
+      '<span class="prompt-card-tag">'+p.tag+'</span>' +
+    '</div>';
+  }).join('');
+}
+
+function filterPrompts(q) { renderPromptLibrary(q); }
+function usePrompt(text) {
+  loadPrompt(text);
+  if(!_rpOpen) toggleRightPanel();
+  document.getElementById('rp-prompts').style.display='none';
+  document.getElementById('rp-settings').style.display='';
+  document.querySelectorAll('.rp-tab').forEach(function(b,i){ b.classList.toggle('active',i===0); });
+}
+function showPromptLibrary() {
+  if(!_rpOpen) toggleRightPanel();
+  document.getElementById('rp-settings').style.display='none';
+  document.getElementById('rp-prompts').style.display='';
+  document.getElementById('rp-usage').style.display='none';
+  document.querySelectorAll('.rp-tab').forEach(function(b,i){ b.classList.toggle('active',i===1); });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// USAGE STATS
+// ═══════════════════════════════════════════════════════════════════════════
+function updateUsageStats(tokens, model) {
+  _usageStats.totalTokens = (_usageStats.totalTokens||0) + tokens;
+  _usageStats.msgCount = (_usageStats.msgCount||0) + 1;
+  _usageStats.avgLen = Math.round(_usageStats.totalTokens / _usageStats.msgCount);
+  _usageStats.models = _usageStats.models || {};
+  _usageStats.models[model] = (_usageStats.models[model]||0) + 1;
+  try { localStorage.setItem('nxc_usage', JSON.stringify(_usageStats)); } catch(e){}
+}
+function renderUsageStats() {
+  var safe = function(id, val){ var el=document.getElementById(id); if(el) el.textContent=val; };
+  safe('usageTotalTokens', (_usageStats.totalTokens||0).toLocaleString());
+  safe('usageMsgCount', (_usageStats.msgCount||0).toLocaleString());
+  safe('usageConvCount', _tabs.length);
+  safe('usageAvgLen', (_usageStats.avgLen||0));
+  var barEl = document.getElementById('usageBarTokens');
+  if(barEl) barEl.style.width = Math.min(100, (_usageStats.totalTokens||0)/1000) + '%';
+  var breakdown = document.getElementById('modelUsageBreakdown');
+  if(breakdown) {
+    var models = _usageStats.models || {};
+    breakdown.innerHTML = Object.keys(models).length ? Object.keys(models).map(function(k) {
+      return '<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px"><span style="color:var(--muted);font-family:var(--font-mono)">' + k.substring(0,24) + '</span><span style="color:var(--cyan)">' + models[k] + ' calls</span></div>';
+    }).join('') : '<div style="font-size:11.5px;color:var(--muted)">No API calls yet</div>';
+  }
+}
+function clearUsageStats() {
+  _usageStats = {totalTokens:0,msgCount:0,avgLen:0,models:{}};
+  try { localStorage.removeItem('nxc_usage'); } catch(e){}
+  renderUsageStats();
+  notify('Usage stats cleared', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PERSISTENCE
+// ═══════════════════════════════════════════════════════════════════════════
+function saveConvsToStorage() {
+  if(!document.getElementById('toggleSave').classList.contains('on')) return;
+  try {
+    var save = _tabs.map(function(t){ return {id:t.id,title:t.title,created:t.created,messages:t.messages.slice(-60)}; });
+    localStorage.setItem('nxc_convs', JSON.stringify(save));
+    localStorage.setItem('nxc_active', _activeTab);
+  } catch(e){}
+}
+function loadConvsFromStorage() {
+  try {
+    var saved = JSON.parse(localStorage.getItem('nxc_convs')||'[]');
+    if(saved.length) {
+      _tabs = saved;
+      _tabCounter = Math.max.apply(null, saved.map(function(t){ return parseInt(t.id.split('-')[1]||0)||0; }));
+      _activeTab = localStorage.getItem('nxc_active') || saved[0].id;
+    }
+  } catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// NOTIFY
+// ═══════════════════════════════════════════════════════════════════════════
+function notify(msg, type) {
+  var el = document.getElementById('notify');
+  el.textContent = (type==='ok'?'✓ ':'⚠ ') + msg;
+  el.className = 'notify show ' + (type||'');
+  setTimeout(function(){ el.className = 'notify'; }, 3000);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════════════════════
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(function(){
+    notify('Copied to clipboard', 'ok');
+  }).catch(function(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+    notify('Copied!', 'ok');
+  });
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+  if((e.metaKey||e.ctrlKey) && e.key==='k') { e.preventDefault(); newTab(); }
+  if((e.metaKey||e.ctrlKey) && e.key==='/') { e.preventDefault(); document.getElementById('chatInput').focus(); }
+  if((e.metaKey||e.ctrlKey) && e.shiftKey && e.key==='C') {
+    e.preventDefault();
+    var tab = getTab(_activeTab);
+    if(tab) { var last = tab.messages.filter(function(m){ return m.role==='assistant'; }).pop(); if(last) copyText(last.content); }
+  }
+  if(e.key==='Escape') { closeApiModal(); _cancelled = true; _thinking = false; document.getElementById('sendBtn').disabled = false; }
+});
+
+// Close modal on overlay click
+document.getElementById('apiModal').addEventListener('click', function(e){ if(e.target===this) closeApiModal(); });
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════════
+(function init() {
+  loadConvsFromStorage();
+  if(!_tabs.length) { newTab(); }
+  else {
+    renderTabs();
+    renderSidebarConvs();
+    var tab = getTab(_activeTab);
+    renderMessages(tab ? tab.messages : []);
+  }
+  renderPromptLibrary();
+  refreshApiUI();
+  updateInputInfo();
+  renderUsageStats();
+})();
+</script>
+</body>
+</html>
